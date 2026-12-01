@@ -8,7 +8,7 @@ Tool calls and memory reads/writes are logged to `transcripts/`.
 
 ## Session 1 — Monday, Nov 3, 2025
 
-> Set `CURRENT_SESSION = 1` in `tools.py`.
+> Run `python agent.py --session 1`. The flag sets `tools.CURRENT_SESSION` for that run.
 
 **User turn 1**
 > I just got my salary credited. Help me figure out how much I can realistically save this month.
@@ -26,7 +26,7 @@ Tool calls and memory reads/writes are logged to `transcripts/`.
 
 ## Session 2 — Thursday, Nov 6, 2025
 
-> Set `CURRENT_SESSION = 2` in `tools.py`.
+> Run `python agent.py --session 2`. The flag sets `tools.CURRENT_SESSION` for that run.
 > Memory from Session 1 is still on disk (`memory.json`).
 
 **User turn 1**

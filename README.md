@@ -24,6 +24,17 @@ python agent.py --interactive --session 2
 
 Sessions write to `transcripts/`; memory persists to `memory.json` between runs. A `.env.local` with `ANTHROPIC_API_KEY=...` is loaded automatically if present.
 
+### Start fresh
+
+The committed `memory.json` and `transcripts/` are the recorded output of the two demo sessions, and memory already holds both. Before running Session 1 yourself, delete `memory.json`:
+
+```bash
+rm memory.json
+python agent.py --session 1
+```
+
+With no `memory.json`, the agent starts from `DEFAULT_MEMORY` in `memory.py`, which includes the user profile, and treats Session 1 as a first conversation. Running a session overwrites `transcripts/session<N>.log`. To get the recorded files back, run `git checkout -- memory.json transcripts`.
+
 ## Layout
 
 | File | Role |
@@ -31,7 +42,7 @@ Sessions write to `transcripts/`; memory persists to `memory.json` between runs.
 | `agent.py` | Agent loop, tool schemas, named dispatch, system prompt, session briefing |
 | `memory.py` | On-disk memory with provenance tags and atomic writes |
 | `validate_memory.py` | Schema sanity test |
-| `eval.py` | Six behavioral assertions on the Session 2 transcript (briefing fires, tools called, fresh balance quoted, no stale recall, cross-session memory continuity) |
+| `eval.py` | Six substring checks over `transcripts/session2.log`: it contains the `[SESSION BRIEFING]` header, the names `get_account_balance` and `get_upcoming_bills`, the Session 2 balance `99,820`, the commitment amount `30,000`, and does not contain the Session 1 balance `128,000`. It reads the saved log and does not call the agent |
 | `DESIGN.md` | Design notes: memory model, tools-vs-LLM split, the prompt's worked example, what I'd redesign next |
 | `requirements.txt` | One line: `anthropic>=0.104` |
 | `tools.py` | Mock finance tools with fixed data (transactions, balances, upcoming bills, reminders) |
